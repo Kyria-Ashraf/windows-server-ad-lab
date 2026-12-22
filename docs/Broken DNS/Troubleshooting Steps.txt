@@ -1,0 +1,6 @@
+## Windows 11 DNS Misconfiguration (Domain & GPO Failure)
+- **Symptom:** Domain authentication delays / GPO updates fail on the Windows 11 client.
+- **Checks:** Ran `ipconfig /all` and `nslookup Kdomain.local`; checked DNS server entry on the NIC.
+- **Root Cause:** Client DNS pointed to an external/unreachable resolver instead of the AD-integrated DNS server.
+- **Fix:** Updated IPv4 DNS to the Windows Server DC IP.
+- **Verification:** Confirmed `nslookup` resolves DC/SRVs, ran `gpupdate /force`, and checked `gpresult /r`.

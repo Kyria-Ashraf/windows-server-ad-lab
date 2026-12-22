@@ -1,0 +1,6 @@
+## Shared Folder Access Denied
+- **Symptom:** User receives Access Denied opening a departmental network share.
+- **Checks:** Reviewed both Share permissions and NTFS Security tab + Effective Access.
+- **Root Cause:** Restrictive Share/NTFS permission or missing RBAC group membership.
+- **Fix:** Aligned group permissions (least privilege) and re-tested from the client.
+- **Verification:** Confirmed read/write works for authorized users and remains blocked for others.
